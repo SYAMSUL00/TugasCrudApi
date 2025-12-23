@@ -1,125 +1,84 @@
 # Node.js CRUD REST API
 
-Project ini merupakan REST API sederhana menggunakan Node.js dan Express.js
-dengan fitur CRUD (Create, Read, Update, Delete) untuk tabel:
-- users
-- categories
-- products
-
-Project ini dibuat untuk memenuhi Tugas Praktikum Node.js & Express.js — CRUD API.
+REST API sederhana menggunakan **Node.js**, **Express.js**, dan **MySQL**  
+dengan fitur CRUD untuk **Users, Categories, dan Products**.
 
 ---
 
-## Teknologi
-- Node.js
-- Express.js
-- MySQL
-- mysql2
-- dotenv
-- Postman
+## Cara Menjalankan
+```bash
+npm install
+npm start
 
----
-
-## Struktur Project
-crud/
-├── server.js
-├── package.json
-├── config/
-│   └── db.js
-├── controllers/
-│   ├── userController.js
-│   ├── categoryController.js
-│   └── productController.js
-└── routes/
-    ├── userRoutes.js
-    ├── categoryRoutes.js
-    └── productRoutes.js
-
----
-
-## Cara Menjalankan Project
-1. Clone repository
-   git clone https://github.com/USERNAME/nodejs-crud-restapi.git
-
-2. Masuk ke folder project
-   cd nodejs-crud-restapi
-
-3. Install dependency
-   npm install
-
-4. Konfigurasi database di file config/db.js
-   Sesuaikan host, user, password, dan nama database.
-
-5. Jalankan server
-   npm start
-
-Server berjalan di:
 http://localhost:3000
 
----
+Konfigurasi Database
 
-## Endpoint API
+Buat file .env:
 
-USERS  
-GET    /users  
-GET    /users/:id  
-POST   /users  
-PUT    /users/:id  
-DELETE /users/:id  
+DB_HOST=localhost
+DB_USER=root
+DB_PASSWORD=
+DB_NAME=nama_database
+PORT=3000
 
-CATEGORIES  
-GET    /categories  
-GET    /categories/:id  
-POST   /categories  
-PUT    /categories/:id  
-DELETE /categories/:id  
+Endpoint API:
 
-PRODUCTS  
-GET    /products  
-GET    /products/:id  
-POST   /products  
-PUT    /products/:id  
-DELETE /products/:id  
+Users
 
----
+GET /users
 
-## Contoh Request Postman
+GET /users/:id
 
-POST User  
-URL: http://localhost:3000/users  
-Body (JSON):
-{
-  "name": "Budi",
-  "email": "budi@mail.com",
-  "password": "123456"
-}
+POST /users
 
-POST Category  
-URL: http://localhost:3000/categories  
-Body (JSON):
-{
-  "name": "Minuman"
-}
+PUT /users/:id
 
-POST Product  
-URL: http://localhost:3000/products  
-Body (JSON):
-{
-  "category_id": 1,
-  "name": "Es Teh",
-  "price": 5000
-}
+DELETE /users/:id
 
----
+Categories:
 
-## Dokumentasi
-Screenshot hasil pengujian API menggunakan Postman disertakan pada repository
-sebagai bukti bahwa seluruh endpoint CRUD berjalan dengan baik.
+GET /categories
 
----
+GET /categories/:id
 
-## Author
-Nama  : Vaena Miftakhur Risko
-NIM : 24090100  
-Prodi : Teknik Informatika  
-Semester : 3
+POST /categories
+
+PUT /categories/:id
+
+DELETE /categories/:id
+
+Products:
+
+GET /products
+
+GET /products/:id
+
+POST /products
+
+PUT /products/:id
+
+DELETE /products/:id
+
+
+Testing:
+
+API diuji menggunakan Postman dengan format request & response JSON.
+
+
+Teknologi:
+
+Node.js
+
+Express.js
+
+MySQL
+
+dotenv
+
+Postman
+
+
+Syamsul Hidayatulloh (24090117)
+Praktikum Pemrograman Web – Semester 3
+Teknik Informatika
